@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 12 Advanced – Mock Exam – Dina Rabie</title>
+<style>
+:root{--gold:#b68a2e;--dark:#172033;--bg:#f7f2e8;--card:#fffdf8;--line:#e2d5be;--muted:#667085;--green:#15803d;--red:#b91c1c;--blue:#2563eb;--teal:#0d7e8a}
+*{box-sizing:border-box} html,body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#f7f2e8,#fffaf0);color:var(--dark)}
+button,textarea{font-family:inherit}
+.header{background:linear-gradient(135deg,#152033,#0d4a52);color:white;padding:22px;text-align:center;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px #0003}
+.header h1{margin:0;font-size:clamp(20px,4vw,34px)} .header p{margin:7px 0 0;color:#c6edf0}
+.timer{position:absolute;right:18px;top:16px;background:#ffffff22;border:1px solid #ffffff55;border-radius:999px;padding:10px 14px;font-weight:900}
+.container{max-width:1200px;margin:22px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 8px 30px #0001;margin-bottom:18px}
+.session-grid{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:24px}
+.session-card{min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;border:3px solid transparent;transition:.2s}
+.session-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 14px 36px #0002}
+.session-icon{font-size:54px} .session-title{font-size:34px;font-weight:900;color:#8a6515;margin:14px 0}
+.badge{display:inline-block;background:#f3e7c4;color:#6e4f00;border:1px solid #d7b76b;border-radius:999px;padding:6px 12px;font-weight:900;font-size:13px}
+.status-pill{display:inline-block;margin-top:10px;border-radius:999px;padding:8px 13px;font-weight:900;font-size:14px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe}
+.status-pill.done{background:#dcfce7;color:#166534;border-color:#86efac}.status-pill.pending{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{background:var(--gold);color:white;border:0;border-radius:12px;padding:11px 16px;font-weight:900;cursor:pointer}
+.btn.secondary{background:#e5e7eb;color:#111827} .btn.green{background:var(--green)} .btn.red{background:var(--red)} .btn.blue{background:var(--blue)} .btn:disabled{opacity:.45;cursor:not-allowed}
+.hidden{display:none!important}
+.reading-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.part-card{cursor:pointer;transition:.2s;border:2px solid transparent;min-height:135px}
+.part-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.exam-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;min-height:calc(100vh - 160px)}
+.left-panel,.right-panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 28px #0001;max-height:calc(100vh - 170px);overflow:auto}
+.text-passage{line-height:1.85;font-size:16px;white-space:pre-wrap}
+.qrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:1px solid #eadfca;border-radius:14px;padding:13px;margin:10px 0;background:white}
+.qtext{font-weight:900;line-height:1.45} .options{display:grid;gap:8px}
+.opt{text-align:left;background:#f8fafc;border:2px solid #e5e7eb;border-radius:12px;padding:11px;cursor:pointer;font-weight:800;line-height:1.45}
+.opt:hover{border-color:var(--gold)} .opt.selected{border-color:var(--blue);background:#eff6ff}
+.opt.correct{border-color:var(--green);background:#dcfce7;color:#166534} .opt.wrong{border-color:var(--red);background:#fee2e2;color:#991b1b}
+.result-box{border-radius:16px;padding:18px;margin-top:16px;background:#f8fafc;border:1px solid #e5e7eb}
+.feedback-line{padding:10px;border-radius:10px;margin:8px 0;background:#fff;border-left:5px solid #ddd}
+.feedback-line.good{border-left-color:var(--green)} .feedback-line.bad{border-left-color:var(--red)}
+.progress{height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#f59e0b)}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+textarea{width:100%;min-height:300px;border:2px solid #e5e7eb;border-radius:14px;padding:14px;font-size:16px;line-height:1.65;resize:vertical}
+.warning{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:white;border:4px solid var(--red);border-radius:24px;padding:28px;z-index:999;box-shadow:0 20px 80px #0004;text-align:center;max-width:540px}
+.small-note{color:var(--muted);font-size:14px;line-height:1.6}
+.writing-bullets{margin:14px 0 22px 22px;padding-left:18px}.writing-bullets li{margin-bottom:14px;line-height:1.55}
+.word-instruction{margin-top:18px;margin-bottom:16px;font-weight:900;line-height:1.55}
+.watermark{position:fixed;bottom:12px;right:16px;color:#b68a2e55;font-size:11px;font-weight:900;pointer-events:none;z-index:9999}
+@media(max-width:850px){.session-grid,.exam-layout{grid-template-columns:1fr} .left-panel,.right-panel{max-height:none} .timer{position:static;margin:12px auto 0;width:max-content} .qrow{grid-template-columns:1fr}}
+@media print{.header{position:static!important;background:#172033!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.btn,.actions,.navrow,.session-card,.reading-menu,.part-card,.warning{display:none!important}.watermark{position:static;display:block;text-align:right;font-size:11px}}
+</style>
+</head>
+<body>
+<div class="watermark">Dina Rabie &copy; All Rights Reserved</div>
+<div class="header">
+  <div class="timer" id="timer">Timer not started</div>
+  <h1>Interactive English Exam &ndash; Term 3 &ndash; 2025/2026</h1>
+  <p>Grade 12 Advanced / Elite &nbsp;&middot;&nbsp; Created by Dina Rabie</p>
+</div>
+<div class="container">
+  <div id="mainPage" class="card">
+    <span class="badge">Main Screen</span><button class="btn blue" onclick="printExam()" style="float:right;font-size:13px;padding:8px 12px">&#128438; Print</button>
+    <h2>Choose a session</h2>
+    <div class="session-grid">
+      <div class="card session-card" onclick="openSession('writing')">
+        <div class="session-icon">&#9999;&#65039;</div>
+        <div class="session-title">Writing Session</div>
+        <p>90 minutes &middot; 40 marks</p>
+        <div id="writingStatus" class="status-pill pending">Not finished yet</div>
+      </div>
+      <div class="card session-card" onclick="openSession('reading')">
+        <div class="session-icon">&#128214;</div>
+        <div class="session-title">Reading Session</div>
+        <p>60 minutes &middot; Vocabulary, Grammar, Reading 3A and 3B</p>
+        <div id="readingStatus" class="status-pill pending">Not finished yet</div>
+      </div>
+    </div>
+    <div id="finalReport" class="result-box hidden"></div><div id="printBtnWrap" class="actions hidden" style="margin-top:12px"><button class="btn blue" onclick="printExam()">&#128438; Print / Save as PDF</button></div>
+  </div>
+  <div id="sessionPage" class="hidden"></div>
+</div>
+<div id="warningBox" class="warning hidden">
+  <h2 id="warningTitle">Warning</h2>
+  <p id="warningText"></p>
+  <button class="btn red" onclick="closeWarning()">Continue</button>
+</div>
+<script>
+const DATA={
+"sections":[
+{
+"id":"writing","session":"writing","title":"Writing Session","marks":40,"type":"writing","time":90,
+"readingTitle":"The Causes of Stress: Is It Internal or Environmental?",
+"text":"What causes people to feel stressed? Some psychologists believe stress comes mainly from internal factors, such as a person\u2019s mindset, personality, and the way they react to challenges. Others argue that stress is shaped largely by a person\u2019s surroundings, including their job, relationships, and daily environment. Both views help explain why people experience stress differently.\n\nMany psychologists suggest that stress often begins inside the mind. People who have perfectionist tendencies, struggle with self-doubt, or find it difficult to manage their emotions tend to feel more pressure, even in calm situations. From this point of view, the way a person thinks about a problem can matter more than the problem itself. Learning skills such as positive self-talk, mindfulness, and emotional regulation can lower stress regardless of someone\u2019s external circumstances.\n\nHowever, other researchers argue that environment plays the biggest role. Heavy workloads, financial difficulties, noisy living conditions, and unsupportive relationships create constant pressure that is hard to escape. People facing unstable jobs or unsafe neighbourhoods often report higher stress levels no matter how positive their mindset is.\n\nIn conclusion, stress can come from both within a person and from the world around them. Understanding both causes can help people manage stress more effectively.",
+"parts":[
+{
+"title":"Writing Part 1 \u2013 Points of View",
+"marks":15,
+"prompt":"4.1 Read the text. What are the two different points of view presented in the text? Summarise them in your own words. Write at least 4\u20135 sentences.",
+"bullets":[],
+"rubric":[["Task Completion",5],["Language Use",5],["Organisation and Clarity",5]]
+},
+{
+"title":"Writing Part 2 \u2013 Opinion Essay",
+"marks":25,
+"prompt":"4.2 Read the text again. Now write an opinion essay in which you:",
+"bullets":[
+"State your own opinion on whether stress is caused more by internal factors or by external surroundings",
+"Support your opinion with reasons, examples, or evidence",
+"Acknowledge an opposing point of view and explain why your position is stronger"
+],
+"wordInstruction":"Write at least 220 words.",
+"rubric":[["Task Completion",5],["Structure",5],["Grammar",5],["Vocabulary",5],["Spelling and Punctuation",5]]
+}
+]
+},
+{
+"id":"vocab","session":"reading","title":"Part 1: Vocabulary","marks":14,"type":"vocab",
+"instructions":"Choose the correct word(s) to complete the sentences. Choose A, B or C. Each question = 2 marks. Answers appear only after you finish the whole section.",
+"questions":[
+{"q":"The doctor explained that the new flu strain was highly ___ and could spread quickly through schools.","opts":["contagious","soothing","susceptible"],"ans":0,"skill":"Vocabulary: contagious"},
+{"q":"Scientists confirmed that no ___ had been approved to protect against the rare hybrid virus.","opts":["cure","vaccine","outbreak"],"ans":1,"skill":"Vocabulary: vaccine"},
+{"q":"Patients who are ___ to certain medications should always carry a medical alert card.","opts":["allergic","soothing","contagious"],"ans":0,"skill":"Vocabulary: allergic"},
+{"q":"The doctor referred Maria to an ___ after she reported a sharp pain in her eye.","opts":["orthodontist","ophthalmologist","anesthesiologist"],"ans":1,"skill":"Vocabulary: ophthalmologist"},
+{"q":"The ___ of the herbal treatment was questioned by several medical journals.","opts":["mutation","effectiveness","outbreak"],"ans":1,"skill":"Vocabulary: effectiveness"},
+{"q":"A global ___ was declared after the virus crossed borders in less than two weeks.","opts":["remedy","side effect","pandemic"],"ans":2,"skill":"Vocabulary: pandemic"},
+{"q":"The patient experienced several ___ after taking the new medicine, including dizziness and nausea.","opts":["symptoms","side effects","treatments"],"ans":1,"skill":"Vocabulary: side effects"}
+]
+},
+{
+"id":"grammar","session":"reading","title":"Part 2: Grammar \u2013 Language in Use","passageTitle":"Fun! It\u2019ll Cost You!","marks":14,"type":"maze",
+"instructions":"Read the text and choose the correct word(s) to complete the sentences. Choose A, B or C. Each question = 2 marks. Grammar rules covered: G.8.1 Modals of Possibility \u00b7 G.8.3 Modals (Passive) \u00b7 G.15.6 Future Perfect Continuous \u00b7 G.18.1/2/3 Reported Speech \u00b7 G.4.1 Defining Relative Clauses \u00b7 G.1.2 Adjectives (Comparatives)",
+"text":"Many people assume that leisure activities are harmless, but health experts warn that certain forms of entertainment (1) __________ serious long-term damage to the body. Consider screen time: a teenager who watches videos every evening for an hour will have changed their habits significantly, but by the end of this year, that same teenager (2) __________ in front of a screen for over 1,500 hours.\n\nA recent study followed young adults (3) __________ of their free time in sedentary activities. Researchers reported that these participants (4) __________ time sitting than any previous generation. As a result, experts concluded that daily screen time (5) __________ to no more than two hours per day.\n\nNutrition specialists also raised concerns. They warned that eating ultra-processed snacks during leisure time is (6) __________ consuming three regular meals, as the sugar and fat content is far higher. Furthermore, one leading doctor stated that teenagers who ignored these warnings (7) __________ chronic health problems before the age of forty.",
+"questions":[
+{"q":"1.","opts":["might cause","might causing","might caused"],"ans":0,"skill":"G.8.1 Modals of Possibility"},
+{"q":"2.","opts":["would have slept","will have been sitting","have not been sitting"],"ans":1,"skill":"G.15.6 Future Perfect Continuous"},
+{"q":"3.","opts":["whose most spent","who spent most","whom are spent"],"ans":1,"skill":"G.4.1 Defining Relative Clauses"},
+{"q":"4.","opts":["are spending further less","were spending far more","were exercising as much"],"ans":1,"skill":"G.18.1/2/3 Reported Speech"},
+{"q":"5.","opts":["shall be limiting","cannot be limited","should be limited"],"ans":2,"skill":"G.8.3 Modals (Passive)"},
+{"q":"6.","opts":["more damaging than","most damaging than","as damaging than"],"ans":0,"skill":"G.1.2 Adjectives (Comparatives)"},
+{"q":"7.","opts":["will develop","would develop","were developed"],"ans":1,"skill":"G.18.1/2/3 Reported Speech"}
+]
+},
+{
+"id":"readingA","session":"reading","title":"Part 3A: Reading","marks":16,"type":"reading",
+"instructions":"Read the text, then answer the questions. Choose A, B or C. Each question = 2 marks.",
+"text":"Delicious Food, Deadly Stoves\n\nFor hundreds of millions of families in low-income countries, the daily task of cooking food is a serious health risk. Across parts of Africa, Asia, and Latin America, open fires and simple clay stoves remain the primary cooking method. These stoves burn solid fuels such as wood, coal, and dried animal dung. While the meals prepared over these fires may smell wonderful, the smoke they produce carries a dangerous mixture of fine particles and toxic gases into the homes where people eat, sleep, and raise their children.\n\nThe World Health Organisation has described indoor air pollution from cooking fires as one of the greatest environmental health threats in the world today. Every year, approximately four million people die from illnesses directly connected to breathing this smoke. These illnesses include respiratory infections, lung disease, heart disease, and certain types of cancer. Women and young children are most severely affected because they spend the most time near the cooking fire. A child growing up in a home with a traditional stove may inhale the equivalent of two packs of cigarettes a day, even without ever touching a cigarette.\n\nThe problem is not simply a matter of choosing a cleaner stove. Clean cooking technologies such as gas, solar, and electric stoves exist and can dramatically reduce harmful smoke. However, many families cannot afford them. In some areas, the infrastructure for supplying gas or electricity does not exist at all. Cultural habits also play a role; some communities resist change because they associate the smell and flavour of food cooked over open fire with tradition and identity.\n\nA number of organisations are working to address this problem. Some design affordable improved stoves that burn fuel more efficiently and direct smoke away from the cooking area. Others provide subsidies or loans to help families cover the cost. Education campaigns explain to communities why reducing smoke exposure matters. Progress has been made in certain countries, but the scale of the problem means that millions of people continue to face this hidden danger every time they prepare a meal.",
+"questions":[
+{"q":"What types of fuel are most commonly used in traditional stoves in low-income countries?","opts":["Wood, coal, and dried animal waste as solid fuels.","Natural gas and electricity from local power stations.","Chemical compounds that produce clean-burning energy."],"ans":0,"skill":"Specific information"},
+{"q":"What makes the smoke from traditional cooking fires particularly dangerous?","opts":["It spreads outside the home and affects entire communities.","It becomes more toxic when food is cooked at high temperatures.","It contains a combination of tiny particles and harmful gases."],"ans":2,"skill":"Specific information"},
+{"q":"Why are women and children described as the most severely affected group?","opts":["They are physically weaker and therefore less able to resist illness.","They spend the greatest amount of time in close proximity to the smoke source.","They are typically responsible for transporting wood from outside the home."],"ans":1,"skill":"Details"},
+{"q":"What does the comparison to two packs of cigarettes help the reader understand?","opts":["That the level of smoke exposure children face is extremely high.","That children in these homes eventually start smoking as teenagers.","That cigarette companies benefit from replacing traditional cooking methods."],"ans":0,"skill":"Details"},
+{"q":"What does the phrase 'the problem is not simply a matter of choosing a cleaner stove' suggest?","opts":["That cleaner stoves do not actually produce less harmful smoke.","That traditional stoves have been proven to be equally as safe as modern ones.","That multiple obstacles prevent families from easily switching to better options."],"ans":2,"skill":"Inference"},
+{"q":"What can be inferred from the mention of cultural habits in the text?","opts":["That traditions always prevent communities from accepting healthier technology.","That changing cooking behaviour involves more than just introducing new equipment.","That the taste of food cooked on modern stoves is considered superior worldwide."],"ans":1,"skill":"Inference"},
+{"q":"What is the overall tone of the final paragraph?","opts":["Hopeful but realistic about the ongoing scale of the challenge.","Angry and critical of organisations that have failed to act.","Dismissive of the efforts made so far by international agencies."],"ans":0,"skill":"Mood and Tone"},
+{"q":"What is this text mainly about?","opts":["How traditional cooking practices are becoming fashionable in developed countries.","Why governments in Asia refuse to fund clean cooking technology programmes.","The global health danger caused by indoor smoke from traditional cooking methods."],"ans":2,"skill":"Overall Meaning"}
+]
+},
+{
+"id":"readingB","session":"reading","title":"Part 3B: Reading","marks":16,"type":"reading",
+"instructions":"Read the text, then answer the questions. Choose A, B or C. Each question = 2 marks.",
+"text":"What\u2019s the Diagnosis?\n\nThe practice of medicine has long been shaped by the tension between human judgement and systematic evidence. For centuries, physicians relied almost entirely on personal experience, direct observation, and intuition. A doctor who had treated hundreds of patients with similar complaints developed a kind of pattern recognition that could not easily be taught in a classroom or expressed in formal rules. This expertise was respected and rarely questioned. Patients trusted their doctors not because of published data, but because of reputation and relationship.\n\nThe emergence of evidence-based medicine in the late twentieth century challenged this tradition. Researchers began arguing that clinical decisions should be guided not by individual experience alone, but by the best available results from controlled studies. A treatment that seemed effective to a single practitioner might, when tested across thousands of patients, prove no better than a placebo. Systematic reviews and large clinical trials were presented as the most reliable path to better outcomes. This approach transformed medical education and forced a generation of doctors to reconsider how much confidence they should place in their own instincts.\n\nThe arrival of artificial intelligence has introduced yet another layer of complexity. Machine-learning systems trained on vast medical datasets can now identify patterns in imaging scans, blood test results, and patient histories that human specialists routinely miss. In some diagnostic tasks, these systems have achieved accuracy rates that equal or exceed those of experienced clinicians. This has prompted serious debate about how much authority should ultimately rest with the algorithm and how much should remain with the human professional.\n\nYet critics argue that medicine cannot be reduced to pattern recognition alone. The relationship between a patient and a physician involves trust, communication, and an understanding of the patient\u2019s personal circumstances and values. A machine may detect an abnormality in a scan with impressive accuracy, but it cannot negotiate the fear, uncertainty, and ethical complexity that surround a difficult diagnosis. Medical decisions, particularly at the end of life or in cases of serious illness, often require a level of moral reasoning and emotional sensitivity that current technology does not possess.\n\nThe question is therefore not simply whether machines diagnose better, but what kind of medicine society wants to practise. The most thoughtful voices in this debate suggest that the answer lies not in choosing between human and artificial intelligence, but in designing systems where both contribute according to their strengths.",
+"questions":[
+{"q":"What was the basis of a doctor\u2019s authority before the rise of evidence-based medicine?","opts":["Access to published clinical data and formal academic qualifications.","Personal experience, direct observation, and recognised reputation.","Familiarity with international treatment guidelines reviewed by specialists."],"ans":1,"skill":"Specific information"},
+{"q":"What did large clinical trials sometimes reveal about established treatments?","opts":["That all treatments were highly effective regardless of the patient\u2019s age.","That doctors had deliberately ignored evidence to protect their reputations.","That many treatments had no greater effect than doing nothing at all."],"ans":2,"skill":"Details"},
+{"q":"What specific advantage do AI diagnostic systems have over human clinicians?","opts":["They can detect patterns in medical data that trained specialists often overlook.","They can conduct patient interviews with greater emotional sensitivity.","They are cheaper to train and can treat patients without medical supervision."],"ans":0,"skill":"Details"},
+{"q":"What does the phrase \u2018medicine cannot be reduced to pattern recognition alone\u2019 imply?","opts":["That pattern recognition has no value in modern diagnostic processes.","That AI systems have already replaced most human doctors in large hospitals.","That human elements such as ethical judgement and communication remain essential."],"ans":2,"skill":"Inference"},
+{"q":"How does paragraph four connect to paragraph three?","opts":["It introduces a contrasting perspective that limits the role attributed to AI in medicine.","It agrees fully with the argument that AI should replace human doctors entirely.","It provides statistical data to confirm the accuracy claims made about machine learning."],"ans":0,"skill":"Connections"},
+{"q":"What can be inferred from the final paragraph about the author\u2019s position?","opts":["The author believes AI should take full responsibility for medical decisions.","The author dismisses evidence-based medicine as no longer relevant.","The author favours a combined approach rather than replacing one form with another."],"ans":2,"skill":"Connections"},
+{"q":"How would you describe the tone of this text?","opts":["Informal and personal, drawing on the writer\u2019s own medical experiences.","Analytical and measured, presenting several perspectives without strong bias.","Pessimistic and alarmed, warning that AI will harm the medical profession."],"ans":1,"skill":"Mood and Tone"},
+{"q":"What is the main idea of this text?","opts":["A history of how traditional medicine was replaced by artificial intelligence.","An exploration of how trust, evidence, and technology have each shaped medical judgement.","A comparison of the cost of AI-based diagnosis versus traditional hospital care."],"ans":1,"skill":"Overall Meaning"}
+]
+}
+]
+};
+
+const state={answers:{},completed:{},currentSection:null,currentIndex:0,writingPart:0,mode:null,writingStarted:false,readingStarted:false,writingSeconds:5400,readingSeconds:3600,warnedWriting:false,warnedReading:false};
+const EXAM_VERSION='12adv-t3-v1';
+if(localStorage.getItem('examVersion')!==EXAM_VERSION){['writing0','writing1','writingScore0','writingScore1','writingWeak0','writingWeak1'].forEach(k=>localStorage.removeItem(k));localStorage.setItem('examVersion',EXAM_VERSION);}
+
+function playWarn(){try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const now=ctx.currentTime;[700,420,700].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=f;g.gain.setValueAtTime(.25,now+i*.25);g.gain.exponentialRampToValueAtTime(.001,now+i*.25+.22);o.start(now+i*.25);o.stop(now+i*.25+.22);})}catch(e){}}
+function warn(t,txt){playWarn();document.getElementById('warningTitle').textContent=t;document.getElementById('warningText').textContent=txt;document.getElementById('warningBox').classList.remove('hidden')}
+function closeWarning(){document.getElementById('warningBox').classList.add('hidden')}
+function fmt(s){const m=Math.floor(Math.max(0,s)/60),sec=Math.max(0,s)%60;return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')}
+
+setInterval(()=>{
+  if(state.mode==='writing'&&state.writingStarted){state.writingSeconds--;document.getElementById('timer').textContent='Writing '+fmt(state.writingSeconds);if(state.writingSeconds===0&&!state.warnedWriting){state.warnedWriting=true;warn('Time is over','The 90-minute writing time has finished.');}}
+  if(state.mode==='reading'&&state.readingStarted){state.readingSeconds--;document.getElementById('timer').textContent='Reading '+fmt(state.readingSeconds);if(state.readingSeconds===0&&!state.warnedReading){state.warnedReading=true;warn('Time is over','The 60-minute reading time has finished.');}}
+},1000);
+
+
+function printExam(){window.print();}
+function main(){state.mode=null;document.getElementById('timer').textContent='Timer not started';document.getElementById('mainPage').classList.remove('hidden');document.getElementById('sessionPage').classList.add('hidden');updateFinalReport()}
+function openSession(m){document.getElementById('mainPage').classList.add('hidden');document.getElementById('sessionPage').classList.remove('hidden');state.mode=m;if(m==='writing'){state.writingStarted=true;document.getElementById('timer').textContent='Writing '+fmt(state.writingSeconds);state.currentSection='writing';state.writingPart=0;renderWriting()}else{state.readingStarted=true;document.getElementById('timer').textContent='Reading '+fmt(state.readingSeconds);renderReadingMenu()}}
+function renderReadingMenu(){const secs=DATA.sections.filter(s=>s.session==='reading');document.getElementById('sessionPage').innerHTML=`<div class="card"><span class="badge">Reading Session &middot; 60 minutes</span><h2>Choose a part</h2><div class="actions"><button class="btn secondary" onclick="main()">Back to Main Screen</button></div></div><div class="reading-menu">${secs.map(s=>`<div class="card part-card" onclick="openPart('${s.id}')"><span class="badge">${s.marks} marks</span><h2>${s.title}</h2><p>${state.completed[s.id]?'Finished &middot; '+score(s).marks+' / '+s.marks:'Click to start'}</p></div>`).join('')}</div>`}
+function openPart(id){state.currentSection=id;state.currentIndex=0;renderPart()}
+function renderPart(){const s=DATA.sections.find(x=>x.id===state.currentSection);if(s.type==='vocab')return renderVocab(s);return renderStep(s)}
+function selected(sec,qi,oi){if(!state.answers[sec])state.answers[sec]={};state.answers[sec][qi]=oi;renderPart()}
+function renderVocab(s){const done=state.completed[s.id];let qs=s.questions.map((q,qi)=>{const ch=state.answers[s.id]?.[qi];let opts=q.opts.map((op,oi)=>{let cls='opt';if(ch===oi)cls+=' selected';if(done&&oi===q.ans)cls+=' correct';if(done&&ch===oi&&oi!==q.ans)cls+=' wrong';return `<button class="${cls}" onclick="selected('${s.id}',${qi},${oi})">${String.fromCharCode(65+oi)}) ${op}</button>`}).join('');return `<div class="qrow"><div class="qtext">${qi+1}. ${q.q}</div><div class="options">${opts}</div></div>`}).join('');document.getElementById('sessionPage').innerHTML=`<div class="card"><span class="badge">${s.marks} marks</span><h2>${s.title}</h2><p>${s.instructions}</p><div class="actions"><button class="btn secondary" onclick="renderReadingMenu()">Back to Reading Parts</button></div></div><div class="card">${qs}<div class="actions"><button class="btn green" onclick="submitSection('${s.id}')">Submit Part</button></div>${done?feedback(s):''}</div>`}
+function renderStep(s){const qi=state.currentIndex,q=s.questions[qi],ch=state.answers[s.id]?.[qi],done=state.completed[s.id];let opts=q.opts.map((op,oi)=>{let cls='opt';if(ch===oi)cls+=' selected';if(done&&oi===q.ans)cls+=' correct';if(done&&ch===oi&&oi!==q.ans)cls+=' wrong';return `<button class="${cls}" onclick="selected('${s.id}',${qi},${oi})">${String.fromCharCode(65+oi)}) ${op}</button>`}).join('');let pct=((qi+1)/s.questions.length)*100;document.getElementById('sessionPage').innerHTML=`<div class="card"><span class="badge">${s.marks} marks</span><h2>${s.title}</h2><p>${s.instructions}</p><div class="actions"><button class="btn secondary" onclick="renderReadingMenu()">Back to Reading Parts</button></div></div><div class="exam-layout"><div class="left-panel">${s.passageTitle?`<h3 style="margin:0 0 12px;color:var(--teal)">${s.passageTitle}</h3>`:''}<div class="text-passage">${s.text}</div></div><div class="right-panel"><div class="progress"><span style="width:${pct}%"></span></div><p><b>Question ${qi+1} of ${s.questions.length}</b></p><h3>${q.q}</h3><div class="options">${opts}</div><div class="navrow"><button class="btn secondary" onclick="prevQ()" ${qi===0?'disabled':''}>Back</button><button class="btn" onclick="nextQ()" ${qi===s.questions.length-1?'disabled':''}>Next</button></div><div class="actions"><button class="btn green" onclick="submitSection('${s.id}')">Submit Part</button></div>${done?feedback(s):''}</div></div>`}
+function prevQ(){if(state.currentIndex>0){state.currentIndex--;renderPart()}}
+function nextQ(){let s=DATA.sections.find(x=>x.id===state.currentSection);if(state.currentIndex<s.questions.length-1){state.currentIndex++;renderPart()}}
+function submitSection(id){state.completed[id]=true;renderPart();updateFinalReport()}
+function score(s){let ans=state.answers[s.id]||{},c=0;s.questions.forEach((q,i)=>{if(ans[i]===q.ans)c++});return{marks:c*2,max:s.marks}}
+function feedback(s){let ans=state.answers[s.id]||{},sc=score(s);return `<div class="result-box"><h3>Result: ${sc.marks} / ${sc.max}</h3>${s.questions.map((q,i)=>{let ok=ans[i]===q.ans;return `<div class="feedback-line ${ok?'good':'bad'}"><b>Q${i+1}</b>: ${ok?'Correct':'Needs review'} &mdash; Correct answer: ${q.opts[q.ans]}.<br><span class="small-note">Skill: ${q.skill}</span></div>`}).join('')}</div>`}
+function renderWriting(){const s=DATA.sections[0],p=s.parts[state.writingPart],saved=localStorage.getItem('writing'+state.writingPart)||'',bullets=p.bullets.length?`<ul class="writing-bullets">${p.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>${p.wordInstruction?`<div class="word-instruction">${p.wordInstruction}</div>`:''}`:''
+document.getElementById('sessionPage').innerHTML=`<div class="card"><span class="badge">Writing Session &middot; 90 minutes</span><h2>${s.title}</h2><div class="actions"><button class="btn secondary" onclick="main()">Back to Main Screen</button></div></div><div class="exam-layout"><div class="left-panel"><h3>${s.readingTitle}</h3><div class="text-passage">${s.text}</div></div><div class="right-panel"><span class="badge">${p.marks} marks</span><h2>${p.title}</h2><p><b>${p.prompt}</b></p>${bullets}<p class="small-note"><b>Rubric:</b> ${p.rubric.map(r=>r[0]+' /'+r[1]).join(' &middot; ')}</p><textarea id="writingBox" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" oninput="saveWriting()">${saved}</textarea><div class="small-note" id="wordCount"></div><div class="navrow"><button class="btn secondary" onclick="writingPrev()" ${state.writingPart===0?'disabled':''}>Back</button><button class="btn" onclick="writingNext()" ${state.writingPart===s.parts.length-1?'disabled':''}>Next</button></div><div class="actions"><button class="btn green" onclick="submitWriting()">Submit Writing Part</button><button class="btn blue" onclick="main()">View Total Report</button></div><div id="writingFeedback"></div></div></div>`;wordCount()}
+function saveWriting(){localStorage.setItem('writing'+state.writingPart,document.getElementById('writingBox').value);wordCount()}
+function wordCount(){const wb=document.getElementById('writingBox');if(!wb)return;let n=(wb.value.trim().match(/\b\S+\b/g)||[]).length;document.getElementById('wordCount').textContent='Word count: '+n}
+function writingPrev(){if(state.writingPart>0){state.writingPart--;renderWriting()}}
+function writingNext(){if(state.writingPart<1){state.writingPart++;renderWriting()}}
+function analyseWriting(part,txt){
+  txt=(txt||'').trim();
+  const words=(txt.match(/\b\S+\b/g)||[]).length;
+  const sents=(txt.match(/[.!?]+/g)||[]).length;
+  const lower=txt.toLowerCase();
+  const random=(txt.length<25)||/(.)\\1{5,}/.test(txt)||(!/[aeiou]/i.test(txt)&&txt.length>8);
+  const topicWords=(lower.match(/stress|anxiety|pressure|mindset|mind-set|personality|emotion|mindful|self-doubt|self-talk|perfectionis|cope|coping|workload|work load|financial|environment|relationship|surrounding|job|noisy|unsafe|neighbourhood|neighborhood|living conditions|mental|attitude|internal|external/g)||[]).length;
+  const offTopic=topicWords<2&&words>15;
+  const links=(lower.match(/however|although|on the other hand|while|whereas|because|therefore|for example|in conclusion|in contrast|similarly|furthermore|moreover/g)||[]).length;
+  const hasInternal=/mindset|mind-set|personality|self-doubt|perfectionis|emotion|mindful|self-talk|attitude|internal|thinks|thinking/.test(lower);
+  const hasExternal=/environment|surrounding|job|workload|work load|financial|relationship|noisy|unsafe|neighbourhood|neighborhood|living conditions|external/.test(lower);
+  let weak=[];
+  if(random)return{total:0,words,weak:['Nonsense or random text: answer marked zero.'],rows:DATA.sections[0].parts[part].rubric.map(([n,m])=>[n,0,m])};
+  if(offTopic)return{total:0,words,weak:['Off-topic writing: answer marked zero.'],rows:DATA.sections[0].parts[part].rubric.map(([n,m])=>[n,0,m])};
+  let rows=[],total=0;
+  DATA.sections[0].parts[part].rubric.forEach(([name,max])=>{
+    let mark=0;
+    if(part===0){
+      if(name.includes('Task')){mark=(words>=25&&(hasInternal||hasExternal))?5:(words>=15?3:words>=8?1:0);if(mark<5)weak.push('Task Completion Part 1: identify and summarise both points of view (internal and external causes of stress) clearly.');}
+      else if(name.includes('Language')){mark=(words>=25&&sents>=3)?5:(words>=15?3:1);if(mark<5)weak.push('Language Part 1: write clearer and more complete sentences.');}
+      else{mark=(sents>=3)?5:(sents>=2?3:1);if(mark<5)weak.push('Organisation Part 1: use linking words and logical sentence order.');}
+    }else{
+      if(name.includes('Task')){mark=words>=180?5:words>=140?4:words>=100?3:words>=60?2:words>=20?1:0;if(words<180)weak.push('Task Completion Part 2: aim for around 220 words for full marks.');if(!(hasInternal||hasExternal)){mark=Math.min(mark,2);weak.push('Task Completion Part 2: state and support a clear opinion, and acknowledge the opposing view.');}}
+      else if(name.includes('Structure')){mark=(sents>=6&&links>=1)?5:(sents>=4?4:sents>=2?3:1);if(mark<5)weak.push('Structure Part 2: use clear paragraphing and a few comparison/opinion linkers.');}
+      else if(name.includes('Grammar')){mark=sents>=6?5:(sents>=4?4:sents>=2?2:1);if(mark<5)weak.push('Grammar Part 2: improve sentence control and grammatical accuracy.');}
+      else if(name.includes('Vocabulary')){mark=topicWords>=4?5:(topicWords>=2?3:1);if(mark<5)weak.push('Vocabulary Part 2: use more topic-related vocabulary about stress, mindset, and environment.');}
+      else{mark=words>=140?5:(words>=80?4:words>=40?2:1);if(mark<5)weak.push('Spelling and Punctuation Part 2: check spelling and punctuation carefully.');}
+    }
+    total+=mark;rows.push([name,mark,max]);
+  });
+  return{total,words,weak:[...new Set(weak)],rows};
+}
+function submitWriting(){saveWriting();let txt=localStorage.getItem('writing'+state.writingPart)||'',res=analyseWriting(state.writingPart,txt);let rows=res.rows.map(([name,mark,max])=>`<div class="feedback-line ${mark>=Math.ceil(max*.75)?'good':'bad'}"><b>${name}:</b> ${mark}/${max}</div>`).join('');document.getElementById('writingFeedback').innerHTML=`<div class="result-box"><h3>Writing Part ${state.writingPart+1} Mark: ${res.total} / ${DATA.sections[0].parts[state.writingPart].marks}</h3>${rows}<h4>Areas to improve</h4><ul>${res.weak.length?res.weak.map(w=>`<li>${w}</li>`).join(''):'<li>No clear weakness detected.</li>'}</ul><p><b>Word count:</b> ${res.words}</p></div>`;localStorage.setItem('writingScore'+state.writingPart,res.total);localStorage.setItem('writingWeak'+state.writingPart,JSON.stringify(res.weak));state.completed['writing'+state.writingPart]=true;updateFinalReport()}
+function updateFinalReport(){
+  let secs=DATA.sections.filter(s=>s.session==='reading'),readingDone=secs.every(s=>state.completed[s.id]);
+  let readingTotal=0,readWeak={};
+  secs.forEach(s=>{let sc=score(s);readingTotal+=sc.marks;let ans=state.answers[s.id]||{};s.questions.forEach((q,i)=>{if(ans[i]!==q.ans)readWeak[q.skill]=(readWeak[q.skill]||0)+1});});
+  let w0=localStorage.getItem('writingScore0'),w1=localStorage.getItem('writingScore1');
+  let writingDone=w0!==null&&w1!==null,writingTotal=(parseInt(w0||'0')+parseInt(w1||'0'));
+  let wWeak=[...(JSON.parse(localStorage.getItem('writingWeak0')||'[]')),...(JSON.parse(localStorage.getItem('writingWeak1')||'[]'))];
+  const ws=document.getElementById('writingStatus'),rs=document.getElementById('readingStatus');
+  if(ws){ws.textContent=writingDone?'Finished &middot; Total: '+writingTotal+' / 40':(w0!==null||w1!==null?'In progress &middot; '+writingTotal+' / 40':'Not finished yet');ws.className='status-pill '+(writingDone?'done':'pending')}
+  if(rs){rs.textContent=readingDone?'Finished &middot; Total: '+readingTotal+' / 60':(Object.keys(state.completed).some(k=>['vocab','grammar','readingA','readingB'].includes(k))?'In progress &middot; '+readingTotal+' / 60':'Not finished yet');rs.className='status-pill '+(readingDone?'done':'pending')}
+  const fr=document.getElementById('finalReport');
+  fr.classList.remove('hidden');
+  document.getElementById('printBtnWrap').classList.remove('hidden');
+  fr.innerHTML=`<h2>Final Exam Report</h2><h3>Reading Total: ${readingDone?readingTotal+' / 60':'Not completed yet'}</h3>${readingDone?`<h4>Reading weak areas</h4><ul>${Object.keys(readWeak).length?Object.entries(readWeak).map(([k,v])=>`<li>${k}: ${v} mistake(s)</li>`).join(''):'<li>No clear reading weakness detected.</li>'}</ul>`:'<p>Finish all reading parts to see reading weak areas.</p>'}<h3>Writing Total: ${writingDone?writingTotal+' / 40':'Not completed yet'}</h3>${writingDone?`<h4>Writing weak areas</h4><ul>${wWeak.length?[...new Set(wWeak)].map(w=>`<li>${w}</li>`).join(''):'<li>No clear writing weakness detected.</li>'}</ul>`:'<p>Submit Writing Part 1 and Part 2 to see writing weak areas.</p>'}<h3>Overall Total: ${(readingDone&&writingDone)?(readingTotal+writingTotal)+' / 100':'Complete both sessions to calculate /100'}</h3>`;
+}
+</script>
+</body>
+</html>
